@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Pixel-art sunrise over mountains and a lake. Hi there, I'm Le Tuan Khanh (khanhx419).">
+  <img src="assets/banner.svg" width="100%" alt="Pixel-art starry night sky with aurora and moon over mountains and a lake. Hi there, I'm Le Tuan Khanh (khanhx419).">
 </p>
 
 <p align="center">
-  <a href="https://github.com/khanhx419/GBA_Native_K"><img src="https://img.shields.io/badge/GBA__Native__K-android_apk-f8964e?style=for-the-badge&labelColor=1a143d" alt="GBA_Native_K"></a>
-  <a href="https://github.com/khanhx419?tab=repositories"><img src="https://img.shields.io/badge/repos-browse-ffc05a?style=for-the-badge&labelColor=1a143d" alt="Browse repositories"></a>
-  <a href="mailto:khanhx419@gmail.com"><img src="https://img.shields.io/badge/email-khanhx419-cf4b5e?style=for-the-badge&labelColor=1a143d" alt="Email khanhx419"></a>
+  <a href="https://github.com/khanhx419/GBA_Native_K"><img src="https://img.shields.io/badge/GBA__Native__K-android_apk-38bdf8?style=for-the-badge&labelColor=0b132b" alt="GBA_Native_K"></a>
+  <a href="https://github.com/khanhx419?tab=repositories"><img src="https://img.shields.io/badge/repos-browse-818cf8?style=for-the-badge&labelColor=0b132b" alt="Browse repositories"></a>
+  <a href="mailto:khanhx419@gmail.com"><img src="https://img.shields.io/badge/email-khanhx419-5eead4?style=for-the-badge&labelColor=0b132b" alt="Email khanhx419"></a>
 </p>
 
 <img src="assets/h-about.svg" width="100%" alt="About me">
@@ -59,4 +59,4 @@ const khanh = {
   <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/khanhx419/khanhx419/output/snake-light.svg" width="100%">
 </picture>
 
-<img src="assets/footer.svg" width="100%" alt="Thanks for stopping by. See you around.">
+<img src="assets/footer.svg" width="100%" alt="Thanks for stopping by. See you under the stars.">
