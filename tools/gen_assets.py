@@ -449,6 +449,10 @@ def can_chi(y):
     return f"{CAN[y % 10]} {CHI[y % 12]}"
 
 
+# Vietnamese zodiac in English (Vietnam has the Buffalo and the Cat)
+ZODIAC = ["MONKEY", "ROOSTER", "DOG", "PIG", "RAT", "BUFFALO", "TIGER", "CAT", "DRAGON", "SNAKE", "HORSE", "GOAT"]
+
+
 # ------------------------------------------------------------------ Vietnamese holidays
 # Each holiday decorates the seasonal scene; the greeting is typed first in the tagline.
 HOLIDAY_ICONS = {
@@ -471,27 +475,27 @@ def holidays_in_year(y):
     H = lambda key, start, end, lead, name, chip, icon, accent, greet, decor: dict(
         key=key, start=start, end=end, lead=lead, name=name, chip=chip, icon=icon, accent=accent, greet=greet, decor=decor)
     return [
-        H("newyear", d(1, 1), d(1, 1), 3, f"NAM MOI {y}", "NEW YEAR", "spark", "#fde68a",
+        H("newyear", d(1, 1), d(1, 1), 3, f"NEW YEAR {y}", "NEW YEAR", "spark", "#fde68a",
           f"HAPPY NEW YEAR {y}", ["fireworks"]),
         H("tet", tet, tet + 2 * one, 7, "TET", f"TET {y}", "lantern", "#f87171",
-          f"CHUC MUNG NAM MOI {can_chi(y)}", ["lanterns", "fireworks", "mai"]),
-        H("women_intl", d(3, 8), d(3, 8), 3, "NGAY 8/3", "8/3", "heart", "#f9a8d4",
+          f"HAPPY TET {y} · YEAR OF THE {ZODIAC[y % 12]}", ["lanterns", "fireworks", "mai"]),
+        H("women_intl", d(3, 8), d(3, 8), 3, "WOMEN'S DAY", "8/3", "heart", "#f9a8d4",
           "HAPPY WOMEN'S DAY 8/3", ["hearts"]),
-        H("hung", hung, hung, 3, "GIO TO HUNG VUONG", "GIO TO", "star", "#fca5a5",
-          "GIO TO HUNG VUONG 10/3", ["flag"]),
-        H("reunification", d(4, 30), d(4, 30), 5, "NGAY 30/4", "30/4", "star", "#fca5a5",
-          "MUNG NGAY THONG NHAT 30/4", ["flag", "fireworks"]),
-        H("labour", d(5, 1), d(5, 1), 0, "NGAY 1/5", "1/5", "star", "#fca5a5",
-          "MUNG QUOC TE LAO DONG 1/5", ["flag"]),
-        H("national", d(9, 2), d(9, 2), 5, "QUOC KHANH 2/9", "QUOC KHANH", "star", "#fca5a5",
-          "MUNG QUOC KHANH 2/9", ["flag", "fireworks"]),
-        H("midautumn", mid, mid, 5, "TET TRUNG THU", "TRUNG THU", "star", "#fde047",
-          "TET TRUNG THU VUI VE", ["star_lanterns"]),
-        H("women_vn", d(10, 20), d(10, 20), 3, "NGAY 20/10", "20/10", "heart", "#f9a8d4",
-          "MUNG NGAY PHU NU VIET NAM 20/10", ["hearts"]),
-        H("teachers", d(11, 20), d(11, 20), 3, "NGAY 20/11", "20/11", "heart", "#fda4af",
-          "MUNG NGAY NHA GIAO VIET NAM 20/11", ["flowers"]),
-        H("christmas", d(12, 24), d(12, 25), 5, "NOEL", "NOEL", "tree", "#86efac",
+        H("hung", hung, hung, 3, "HUNG KINGS DAY", "HUNG KINGS", "star", "#fca5a5",
+          "HUNG KINGS COMMEMORATION DAY", ["flag"]),
+        H("reunification", d(4, 30), d(4, 30), 5, "REUNIFICATION DAY", "30/4", "star", "#fca5a5",
+          "HAPPY REUNIFICATION DAY 30/4", ["flag", "fireworks"]),
+        H("labour", d(5, 1), d(5, 1), 0, "LABOUR DAY", "1/5", "star", "#fca5a5",
+          "HAPPY LABOUR DAY 1/5", ["flag"]),
+        H("national", d(9, 2), d(9, 2), 5, "NATIONAL DAY", "NATIONAL DAY", "star", "#fca5a5",
+          "HAPPY NATIONAL DAY 2/9", ["flag", "fireworks"]),
+        H("midautumn", mid, mid, 5, "MID-AUTUMN FESTIVAL", "MID-AUTUMN", "star", "#fde047",
+          "HAPPY MID-AUTUMN FESTIVAL", ["star_lanterns"]),
+        H("women_vn", d(10, 20), d(10, 20), 3, "VIETNAMESE WOMEN'S DAY", "20/10", "heart", "#f9a8d4",
+          "HAPPY VIETNAMESE WOMEN'S DAY", ["hearts"]),
+        H("teachers", d(11, 20), d(11, 20), 3, "TEACHERS' DAY", "20/11", "heart", "#fda4af",
+          "HAPPY TEACHERS' DAY 20/11", ["flowers"]),
+        H("christmas", d(12, 24), d(12, 25), 5, "CHRISTMAS", "CHRISTMAS", "tree", "#86efac",
           "MERRY CHRISTMAS", ["xmas"]),
     ]
 
@@ -504,7 +508,7 @@ def holiday_for(d: date):
             return dict(h, phase="day", line=h["greet"])
         left = (h["start"] - d).days
         if 0 < left <= h["lead"] and (best is None or left < best["left"]):
-            line = f"NGAY MAI LA {h['name']}" if left == 1 else f"CON {left} NGAY NUA LA {h['name']}"
+            line = f"{h['name']} IS TOMORROW!" if left == 1 else f"{left} DAYS UNTIL {h['name']}"
             best = dict(h, phase="lead", left=left, line=line,
                         decor=[x for x in h["decor"] if x != "fireworks"])  # fireworks wait for the day
     return best
