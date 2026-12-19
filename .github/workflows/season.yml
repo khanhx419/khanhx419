@@ -1,0 +1,40 @@
+name: seasonal banner
+
+# Regenerates the banner and footer every day just after midnight Vietnam time
+# (17:05 UTC) and commits only when something changes:
+# - season: spring from ~4 Feb, summer from ~5 May, autumn from ~7 Aug, winter from ~7 Nov
+# - Vietnamese holidays (Tết, 30/4, 2/9, Trung Thu, 20/11, Noel...) decorate the banner on the day.
+on:
+  schedule:
+    - cron: "5 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate assets for today's season
+        run: python tools/gen_assets.py
+
+      - name: Commit if the season changed
+        run: |
+          if [ -z "$(git status --porcelain -- assets)" ]; then
+            echo "Season unchanged, nothing to commit."
+            exit 0
+          fi
+          season="$(python tools/gen_assets.py --print-season)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "chore: switch profile banner to ${season}"
+          git push
