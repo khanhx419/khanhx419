@@ -1,12 +1,14 @@
 name: seasonal banner
 
-# Regenerates the banner and footer every day just after midnight Vietnam time
-# (17:05 UTC) and commits only when something changes:
+# Regenerates the banner and footer just after midnight Vietnam time (17:05 UTC), with
+# backup runs because GitHub often starts scheduled jobs hours late; commits only when something changes:
 # - season: spring from ~4 Feb, summer from ~5 May, autumn from ~7 Aug, winter from ~7 Nov
 # - Vietnamese holidays (Tết, 30/4, 2/9, Trung Thu, 20/11, Noel...) decorate the banner on the day.
 on:
   schedule:
     - cron: "5 17 * * *"
+    - cron: "40 18 * * *"
+    - cron: "20 20 * * *"
   workflow_dispatch:
 
 permissions:

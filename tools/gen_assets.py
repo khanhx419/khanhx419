@@ -466,14 +466,16 @@ HOLIDAY_ICONS = {
 
 def holidays_in_year(y):
     """Holidays whose day falls in year y. `start`..`end` are the days themselves (greeting);
-    the `lead` days before them show the decorations with a countdown instead."""
+    the `lead` days before them show the decorations with a countdown instead, counted to `main`
+    (the holiday's own day, e.g. 25/12 even though Christmas Eve already greets)."""
     tet = lunar_to_solar(1, 1, y)
     mid = lunar_to_solar(15, 8, y)
     hung = lunar_to_solar(10, 3, y)
     d = lambda m, dd: date(y, m, dd)
     one = timedelta(days=1)
-    H = lambda key, start, end, lead, name, chip, icon, accent, greet, decor: dict(
-        key=key, start=start, end=end, lead=lead, name=name, chip=chip, icon=icon, accent=accent, greet=greet, decor=decor)
+    H = lambda key, start, end, lead, name, chip, icon, accent, greet, decor, main=None: dict(
+        key=key, start=start, end=end, main=main or start, lead=lead, name=name, chip=chip, icon=icon,
+        accent=accent, greet=greet, decor=decor)
     return [
         H("newyear", d(1, 1), d(1, 1), 3, f"NEW YEAR {y}", "NEW YEAR", "spark", "#fde68a",
           f"HAPPY NEW YEAR {y}", ["fireworks"]),
@@ -496,7 +498,7 @@ def holidays_in_year(y):
         H("teachers", d(11, 20), d(11, 20), 3, "TEACHERS' DAY", "20/11", "heart", "#fda4af",
           "HAPPY TEACHERS' DAY 20/11", ["flowers"]),
         H("christmas", d(12, 24), d(12, 25), 5, "CHRISTMAS", "CHRISTMAS", "tree", "#86efac",
-          "MERRY CHRISTMAS", ["xmas"]),
+          "MERRY CHRISTMAS", ["xmas"], main=d(12, 25)),
     ]
 
 
@@ -506,8 +508,8 @@ def holiday_for(d: date):
     for h in holidays_in_year(d.year) + holidays_in_year(d.year + 1):
         if h["start"] <= d <= h["end"]:
             return dict(h, phase="day", line=h["greet"])
-        left = (h["start"] - d).days
-        if 0 < left <= h["lead"] and (best is None or left < best["left"]):
+        left = (h["main"] - d).days
+        if d < h["start"] and 0 < left <= h["lead"] and (best is None or left < best["left"]):
             line = f"{h['name']} IS TOMORROW!" if left == 1 else f"{left} DAYS UNTIL {h['name']}"
             best = dict(h, phase="lead", left=left, line=line,
                         decor=[x for x in h["decor"] if x != "fireworks"])  # fireworks wait for the day
@@ -1729,32 +1731,33 @@ def card(slug, title, subtitle, lines, tags, accent, illo, badge=None, label="")
     write(f"card-{slug}.svg", "".join(s))
 
 
-def illo_gba_native(a):
-    """Pixel GBA handheld silhouette with animated retro screen and audio bars."""
-    rng = random.Random(11)
+def illo_nlts(a):
+    """Pixel week calendar: task blocks drop into free slots, then the verifier ticks the schedule."""
     css = (
-        ".scan{animation:sc 2.8s linear infinite}@keyframes sc{from{transform:translateY(0)}to{transform:translateY(42px)}}"
-        ".spr{animation:sp 1.6s steps(2) infinite}@keyframes sp{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
-        ".led{animation:ld 1.4s ease-in-out infinite}@keyframes ld{0%,100%{opacity:1}50%{opacity:.35}}"
+        ".drop{animation:dr 4.8s steps(6,end) infinite}"
+        "@keyframes dr{0%{transform:translateY(-36px);opacity:0}25%,80%{transform:translateY(0);opacity:1}100%{opacity:0}}"
+        ".tick{animation:tk 4.8s steps(1,end) infinite}@keyframes tk{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}"
     )
     s = [
-        f'<rect x="4" y="10" width="122" height="72" rx="10" fill="#172447" stroke="{a}" stroke-opacity=".6" stroke-width="2"/>',
-        '<rect x="28" y="18" width="74" height="52" rx="4" fill="#060a17"/>',
-        '<rect x="34" y="24" width="62" height="40" fill="#0f2e3a"/>',
-        f'<rect class="led" x="30" y="25" width="3" height="5" fill="{GOOD}"/>',
-        f'<path class="a spr" fill="{AMBER}" d="{rects_to_d(bitmap_rects([".###.", "#####", "#.#.#", "#####", ".#.#."], 57, 36, 3))}"/>',
-        '<defs><clipPath id="gba-scr"><rect x="34" y="24" width="62" height="40"/></clipPath></defs>',
-        '<g clip-path="url(#gba-scr)"><rect class="scan" x="34" y="20" width="62" height="4" fill="#38bdf8" opacity=".28"/></g>',
-        f'<path fill="{CREAM}" opacity=".85" d="{rects_to_d([(14, 34, 4, 14), (9, 39, 14, 4)])}"/>',
-        f'<rect x="112" y="34" width="7" height="7" rx="3" fill="{PINK}"/>',
-        f'<rect x="104" y="42" width="7" height="7" rx="3" fill="{AMBER}"/>',
+        '<rect x="4" y="14" width="122" height="96" rx="6" fill="#172447" stroke="#334155"/>',
+        f'<rect x="4" y="14" width="122" height="14" rx="6" fill="{a}" opacity=".85"/>',
+        f'<rect x="20" y="8" width="6" height="12" fill="{CREAM}"/><rect x="104" y="8" width="6" height="12" fill="{CREAM}"/>',
     ]
-    css += ".eq{transform-origin:50% 100%;animation:eq .9s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}"
-    for k in range(8):
+    cells = []
+    for r in range(4):
+        for c in range(5):
+            cells.append((10 + c * 23, 34 + r * 18, 19, 14))
+    s.append(f'<path fill="#bae6fd" opacity=".12" d="{rects_to_d(cells)}"/>')
+    fixed = [(0, 0, SKY), (2, 1, PINK), (4, 0, AMBER), (1, 3, SKY)]
+    for c, r, col in fixed:
+        s.append(f'<rect x="{10 + c * 23}" y="{34 + r * 18}" width="19" height="14" fill="{col}" opacity=".7"/>')
+    for i, (c, r, col) in enumerate([(1, 1, a), (3, 2, GOOD), (0, 2, VIOLET)]):
         s.append(
-            f'<rect class="a eq" style="animation-delay:-{rng.uniform(0, 1):.2f}s;'
-            f'animation-duration:{rng.uniform(.45, .85):.2f}s" x="{10 + k * 14}" y="96" width="8" height="28" fill="{a}"/>'
+            f'<rect class="drop" style="animation-delay:{i * .35:.2f}s" x="{10 + c * 23}" y="{34 + r * 18}" '
+            f'width="19" height="14" fill="{col}"/>'
         )
+    check = ["......##", ".....##.", "#...##..", "##.##...", ".###....", "..#....."]
+    s.append(f'<path class="tick" fill="{GOOD}" d="{rects_to_d(bitmap_rects(check, 92, 92, 4))}"/>')
     return css, "".join(s)
 
 
@@ -2044,10 +2047,10 @@ def main():
 def build_static():
     """Project cards and section headers, decorated for CUR["season"]."""
     card(
-        "gba", "GBA NATIVE K", "gba · gb · gbc emulator for android",
-        ["mGBA C/C++ core built with the NDK,", "AAudio low-latency sound, Pixel/LCD/CRT", "filters and Jetpack Compose controls."],
-        ["C++", "Kotlin", "Android NDK", "AAudio", "Compose"], AMBER, illo_gba_native,
-        badge=("● v2.1.4", GOOD), label="GBA_Native_K: native Android emulator for GBA, GB and GBC built on mGBA",
+        "nlts", "NL2SCHEDULE", "multi-agent scheduling from plain text",
+        ["Seeker, Weaver, Architect and Verifier", "agents turn a natural-language request", "into a schedule a Python checker verifies."],
+        ["Python", "Gemini API", "Multi-Agent", "JavaScript"], AMBER, illo_nlts,
+        label="NL2Schedule (NLTS): multi-agent scheduling from natural language, with an independent Python verifier",
     )
     card(
         "sheep", "UNDER THE WOOL", "3d night-farm mystery game",

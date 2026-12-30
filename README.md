@@ -16,7 +16,7 @@ const khanh = {
 <img src="assets/h-projects.svg" width="100%" alt="Featured projects">
 
 <p align="center">
-  <a href="https://github.com/khanhx419/GBA_Native_K"><img src="assets/card-gba.svg" width="49%" alt="GBA_Native_K: native Android emulator for GBA, GB and GBC built on mGBA"></a>
+  <a href="https://github.com/khanhx419/NLTS"><img src="assets/card-nlts.svg" width="49%" alt="NL2Schedule: multi-agent scheduling from natural language, with an independent Python verifier"></a>
   <a href="https://github.com/khanhx419/sheep"><img src="assets/card-sheep.svg" width="49%" alt="Under the Wool: 3D night-farm mystery game about wolves disguised as sheep"></a>
   <a href="https://github.com/khanhx419/vegetable_fight"><img src="assets/card-fruit.svg" width="49%" alt="Fruit Brawl: real-time multiplayer supermarket brawler"></a>
   <a href="https://github.com/khanhx419/chess_checker"><img src="assets/card-chess.svg" width="49%" alt="Chess Checker Pro: real-time chess game analyzer powered by Stockfish"></a>
@@ -30,7 +30,6 @@ const khanh = {
 
 | | |
 |---|---|
-| 🗓️ [NLTS](https://github.com/khanhx419/NLTS) | NL2Schedule: multi-agent scheduling from natural language, with an independent Python verifier |
 | 🚗 [YOLO_Learning](https://github.com/khanhx419/YOLO_Learning) | YOLOv8 vehicle detection & counting for Vietnamese traffic, 91.1% mAP50 |
 | 📔 [Dail_You](https://github.com/khanhx419/Dail_You) | Nhật Ký Việt: Vietnamese edition of the Daily You journaling app (Flutter) |
 | 📚 [QLTLHT](https://github.com/khanhx419/QLTLHT) | local-first study-document manager in Flutter with a clean, modular architecture |
@@ -38,7 +37,6 @@ const khanh = {
 | ☕ [Cafe_shop](https://github.com/khanhx419/Cafe_shop) | coffee shop system built around 7 GoF design patterns |
 | 🐶 [Barking_Game](https://github.com/khanhx419/Barking_Game) | real-time multiplayer tug-of-war web game powered by mic volume and Socket.IO |
 | 🧱 [break_pixel](https://github.com/khanhx419/break_pixel) | retro brick-breaker built with a custom 2D game loop in Flutter & Dart |
-| 🎮 [GBA_emulator](https://github.com/khanhx419/GBA_emulator) | web & Capacitor Android GBA emulator with save states, cheats and shaders |
 | 🍔 [FoodApp](https://github.com/khanhx419/FoodApp) | Windows desktop application built with C# |
 | 🌐 [Portfolio-Website](https://github.com/khanhx419/Portfolio-Website) | personal portfolio built with HTML5, CSS3 and JavaScript |
 
